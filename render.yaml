@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: tapflow
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: INIT_ADMIN_USERNAME
+        sync: false
+      - key: INIT_ADMIN_NAME
+        sync: false
+      - key: INIT_ADMIN_PASSWORD
+        sync: false
+      - key: RFID_DEVICE_TOKEN
+        sync: false
+      - key: MPESA_ENV
+        value: sandbox
+      - key: MPESA_SHORTCODE
+        value: "174379"
+      - key: MPESA_TRANSACTION_TYPE
+        value: CustomerPayBillOnline
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
